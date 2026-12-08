@@ -4,6 +4,7 @@ __pycache__/
 *.[sS][tT][lL]
 *.3mf
 /resultados_python/
+/saida-stl/
 /modelo_reparado.3mf
 /localizacao_falhas.svg
 /verificacao_reparo.json

@@ -27,6 +27,27 @@ install -m 755 aplicativo/target/release/anastl aplicativo/dist/anaSTL/anastl
 
 Mantenha `malhas/` ao lado do executável. Com as malhas já preparadas, o aplicativo roda sem Python. Consulte o [guia do aplicativo](aplicativo/README.md) para mais detalhes sobre os controles e o suporte a X11 e Wayland.
 
+## Executar com Docker
+
+Em um desktop Linux com X11 ou XWayland, prepare as malhas com o comando acima ou use a pasta `malhas/` de um pacote já extraído. O Dockerfile compila o app e inclui o Zenity para o diálogo de exportação. A imagem usa renderização por software com Mesa quando executada sem acesso à GPU.
+
+Na raiz do repositório, com `DISPLAY` definido e um arquivo de autenticação X11 acessível pelo seu usuário, execute:
+
+```sh
+docker build -t anastl .
+mkdir -p saida-stl
+docker run --rm \
+  --user "$(id -u):$(id -g)" \
+  --env DISPLAY --env XAUTHORITY=/tmp/anastl.xauth \
+  --mount "type=bind,src=${XAUTHORITY:-$HOME/.Xauthority},dst=/tmp/anastl.xauth,readonly" \
+  --mount "type=bind,src=/tmp/.X11-unix,dst=/tmp/.X11-unix,readonly" \
+  --mount "type=bind,src=$PWD/aplicativo/dist/anaSTL/malhas,dst=/opt/anastl/malhas,readonly" \
+  --mount "type=bind,src=$PWD/saida-stl,dst=/saida" \
+  anastl
+```
+
+Se as malhas estiverem em outra pasta, ajuste o caminho de origem dessa montagem. No diálogo **Salvar STL…**, escolha `/saida` para gravar em `saida-stl/` no computador.
+
 ## Como funciona
 
 - [Aplicativo Rust](aplicativo/) usa eframe e WGPU para a interface, câmera e visualização. Carrega a variante selecionada em segundo plano.

@@ -1,0 +1,6 @@
+**
+!aplicativo/
+!aplicativo/Cargo.toml
+!aplicativo/Cargo.lock
+!aplicativo/src/
+!aplicativo/src/**
