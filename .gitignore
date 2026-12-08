@@ -1,0 +1,12 @@
+/.planning/
+__pycache__/
+*.py[cod]
+*.[sS][tT][lL]
+*.3mf
+/resultados_python/
+/modelo_reparado.3mf
+/localizacao_falhas.svg
+/verificacao_reparo.json
+/task_plan.md
+/findings.md
+/progress.md
